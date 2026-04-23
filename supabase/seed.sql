@@ -26,6 +26,7 @@ from selected_cities where name = 'Tunceli';
 with selected_cities as (
   select id, name from public.cities
 )
+
 insert into public.cleanups (city_id, title, waste_collected_kg, cleanup_date)
 select id, 'Nettoyage foret de Miribel', 320, date '2025-02-22'
 from selected_cities where name = 'Lyon'
