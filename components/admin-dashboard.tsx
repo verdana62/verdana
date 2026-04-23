@@ -66,6 +66,14 @@ export default function AdminDashboard({ initialCities }: Props) {
   }, []);
 
   useEffect(() => {
+    if (sessionState !== "signed_in") {
+      return;
+    }
+
+    refreshCities();
+  }, [sessionState]);
+
+  useEffect(() => {
     if (!treeCityId && cities[0]) {
       setTreeCityId(cities[0].id);
     }
